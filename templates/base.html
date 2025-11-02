@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trendov Reinigung - Professionelle Reinigungsdienstleistungen{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-switcher">
+        <button id="languageBtn" class="lang-btn">EN</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +49 123 456 789</span>
+                    <span><i class="fas fa-envelope"></i> info@trendov-reinigung.de</span>
+                    <span><i class="fas fa-clock"></i> Mo-Fr: 8:00-18:00</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <a href="{{ url_for('index') }}">
+                        <h1 data-lang="de">Trendov Reinigung</h1>
+                        <h1 data-lang="en" style="display: none;">Trendov Cleaning</h1>
+                    </a>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li><a href="{{ url_for('index') }}#home" data-lang="de">Startseite</a></li>
+                    <li><a href="{{ url_for('index') }}#home" data-lang="en" style="display: none;">Home</a></li>
+                    <li><a href="{{ url_for('index') }}#services" data-lang="de">Leistungen</a></li>
+                    <li><a href="{{ url_for('index') }}#services" data-lang="en" style="display: none;">Services</a></li>
+                    <li><a href="{{ url_for('index') }}#pricing" data-lang="de">Preise</a></li>
+                    <li><a href="{{ url_for('index') }}#pricing" data-lang="en" style="display: none;">Pricing</a></li>
+                    <li><a href="{{ url_for('index') }}#about" data-lang="de">Über uns</a></li>
+                    <li><a href="{{ url_for('index') }}#about" data-lang="en" style="display: none;">About</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="btn-primary open-inquiry-modal" data-lang="de">
+                        <i class="fas fa-calculator"></i>
+                        Kostenlose Anfrage
+                    </button>
+                    <button class="btn-primary open-inquiry-modal" data-lang="en" style="display: none;">
+                        <i class="fas fa-calculator"></i>
+                        Free Inquiry
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-lang="de">Trendov Reinigung</h3>
+                    <h3 data-lang="en" style="display: none;">Trendov Cleaning</h3>
+                    <p data-lang="de">Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen.</p>
+                    <p data-lang="en" style="display: none;">Your reliable partner for professional cleaning services.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-lang="de">Kontakt</h4>
+                    <h4 data-lang="en" style="display: none;">Contact</h4>
+                    <p><i class="fas fa-phone"></i> +49 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@trendov-reinigung.de</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Musterstraße 123, 12345 Berlin</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-lang="de">Leistungen</h4>
+                    <h4 data-lang="en" style="display: none;">Services</h4>
+                    <a href="#" data-lang="de">Haushaltsreinigung</a>
+                    <a href="#" data-lang="en" style="display: none;">Household Cleaning</a>
+                    <a href="#" data-lang="de">Büroreinigung</a>
+                    <a href="#" data-lang="en" style="display: none;">Office Cleaning</a>
+                    <a href="#" data-lang="de">Entrümpelung</a>
+                    <a href="#" data-lang="en" style="display: none;">Clearing Service</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-lang="de">Rechtliches</h4>
+                    <h4 data-lang="en" style="display: none;">Legal</h4>
+                    <a href="#" data-lang="de">Impressum</a>
+                    <a href="#" data-lang="en" style="display: none;">Imprint</a>
+                    <a href="#" data-lang="de">Datenschutz</a>
+                    <a href="#" data-lang="en" style="display: none;">Privacy</a>
+                    <a href="#" data-lang="de">AGB</a>
+                    <a href="#" data-lang="en" style="display: none;">Terms</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-lang="de">&copy; 2024 Trendov Reinigung. Alle Rechte vorbehalten.</p>
+                <p data-lang="en" style="display: none;">&copy; 2024 Trendov Cleaning. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inquiry Modal -->
+    <div id="inquiryModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content inquiry-modal-content">
+            <div class="modal-header">
+                <h2 data-lang="de">Kostenlose Reinigungsanfrage</h2>
+                <h2 data-lang="en" style="display: none;">Free Cleaning Inquiry</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span data-lang="de">Reinigungstyp</span>
+                        <span data-lang="en" style="display: none;">Cleaning Type</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span data-lang="de">Details</span>
+                        <span data-lang="en" style="display: none;">Details</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span data-lang="de">Kontakt</span>
+                        <span data-lang="en" style="display: none;">Contact</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Cleaning Type -->
+                <div class="inquiry-step active" id="step1">
+                    <h3 data-lang="de">Welche Reinigung benötigen Sie?</h3>
+                    <h3 data-lang="en" style="display: none;">What type of cleaning do you need?</h3>
+                    
+                    <div class="property-grid">
+                        <div class="property-card" data-type="household">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename='images/haushaltsreinigung.jpg') }}" alt="Haushaltsreinigung" onerror="this.style.display='none'">
+                                <div class="property-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                            </div>
+                            <h4 data-lang="de">Haushaltsreinigung</h4>
+                            <h4 data-lang="en" style="display: none;">Household Cleaning</h4>
+                            <p data-lang="de">Regelmäßige Haushaltsreinigung</p>
+                            <p data-lang="en" style="display: none;">Regular household cleaning</p>
+                        </div>
+                        
+                        <div class="property-card" data-type="office">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename='images/bueroreinigung.jpg') }}" alt="Büroreinigung" onerror="this.style.display='none'">
+                                <div class="property-icon">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                            </div>
+                            <h4 data-lang="de">Büroreinigung</h4>
+                            <h4 data-lang="en" style="display: none;">Office Cleaning</h4>
+                            <p data-lang="de">Professionelle Büroreinigung</p>
+                            <p data-lang="en" style="display: none;">Professional office cleaning</p>
+                        </div>
+                        
+                        <div class="property-card" data-type="deep">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename='images/grundreinigung.jpg') }}" alt="Grundreinigung" onerror="this.style.display='none'">
+                                <div class="property-icon">
+                                    <i class="fas fa-broom"></i>
+                                </div>
+                            </div>
+                            <h4 data-lang="de">Grundreinigung</h4>
+                            <h4 data-lang="en" style="display: none;">Deep Cleaning</h4>
+                            <p data-lang="de">Umfassende Grundreinigung</p>
+                            <p data-lang="en" style="display: none;">Comprehensive deep cleaning</p>
+                        </div>
+                        
+                        <div class="property-card" data-type="construction">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename='images/baureinigung.jpg') }}" alt="Baureinigung" onerror="this.style.display='none'">
+                                <div class="property-icon">
+                                    <i class="fas fa-hard-hat"></i>
+                                </div>
+                            </div>
+                            <h4 data-lang="de">Baureinigung</h4>
+                            <h4 data-lang="en" style="display: none;">Construction Cleaning</h4>
+                            <p data-lang="de">Reinigung nach Bauarbeiten</p>
+                            <p data-lang="en" style="display: none;">Cleaning after construction</p>
+                        </div>
+                        
+                        <div class="property-card" data-type="commercial">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename='images/gewerbereinigung.jpg') }}" alt="Gewerbereinigung" onerror="this.style.display='none'">
+                                <div class="property-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                            </div>
+                            <h4 data-lang="de">Gewerbereinigung</h4>
+                            <h4 data-lang="en" style="display: none;">Commercial Cleaning</h4>
+                            <p data-lang="de">Reinigung für Gewerbe</p>
+                            <p data-lang="en" style="display: none;">Cleaning for businesses</p>
+                        </div>
+                        
+                        <div class="property-card" data-type="disposal">
+                            <div class="property-image">
+                                <img src="{{ url_for('static', filename='images/entruempelung.jpg') }}" alt="Entrümpelung" onerror="this.style.display='none'">
+                                <div class="property-icon">
+                                    <i class="fas fa-trash-alt"></i>
+                                </div>
+                            </div>
+                            <h4 data-lang="de">Entrümpelung</h4>
+                            <h4 data-lang="en" style="display: none;">Disposal Service</h4>
+                            <p data-lang="de">Professionelle Entrümpelung</p>
+                            <p data-lang="en" style="display: none;">Professional disposal service</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="btn-primary next-step" data-next="2" disabled data-lang="de">Weiter</button>
+                        <button class="btn-primary next-step" data-next="2" disabled data-lang="en" style="display: none;">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Property Details -->
+                <div class="inquiry-step" id="step2">
+                    <h3 data-lang="de">Details zu Ihrer Reinigung</h3>
+                    <h3 data-lang="en" style="display: none;">Cleaning Details</h3>
+                    
+                    <div class="details-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-lang="de">Größe der Fläche</label>
+                                <label data-lang="en" style="display: none;">Area Size</label>
+                                <select id="size" name="size">
+                                    <option value="small" data-lang="de">Klein (bis 50m²)</option>
+                                    <option value="small" data-lang="en" style="display: none;">Small (up to 50m²)</option>
+                                    <option value="medium" selected data-lang="de">Mittel (50-100m²)</option>
+                                    <option value="medium" selected data-lang="en" style="display: none;">Medium (50-100m²)</option>
+                                    <option value="large" data-lang="de">Groß (100-200m²)</option>
+                                    <option value="large" data-lang="en" style="display: none;">Large (100-200m²)</option>
+                                    <option value="xlarge" data-lang="de">Sehr groß (200m²+)</option>
+                                    <option value="xlarge" data-lang="en" style="display: none;">Very large (200m²+)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label data-lang="de">Reinigungshäufigkeit</label>
+                                <label data-lang="en" style="display: none;">Cleaning Frequency</label>
+                                <select id="frequency" name="frequency">
+                                    <option value="once" data-lang="de">Einmalig</option>
+                                    <option value="once" data-lang="en" style="display: none;">One-time</option>
+                                    <option value="weekly" selected data-lang="de">Wöchentlich</option>
+                                    <option value="weekly" selected data-lang="en" style="display: none;">Weekly</option>
+                                    <option value="biweekly" data-lang="de">Zweiwöchentlich</option>
+                                    <option value="biweekly" data-lang="en" style="display: none;">Bi-weekly</option>
+                                    <option value="monthly" data-lang="de">Monatlich</option>
+                                    <option value="monthly" data-lang="en" style="display: none;">Monthly</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-lang="de">Aktueller Zustand</label>
+                            <label data-lang="en" style="display: none;">Current Condition</label>
+                            <select id="cleanliness" name="cleanliness">
+                                <option value="clean" data-lang="de">Gepflegt</option>
+                                <option value="clean" data-lang="en" style="display: none;">Well-maintained</option>
+                                <option value="normal" selected data-lang="de">Normal verschmutzt</option>
+                                <option value="normal" selected data-lang="en" style="display: none;">Normally dirty</option>
+                                <option value="dirty" data-lang="de">Stark verschmutzt</option>
+                                <option value="dirty" data-lang="en" style="display: none;">Very dirty</option>
+                                <option value="very_dirty" data-lang="de">Extrem verschmutzt</option>
+                                <option value="very_dirty" data-lang="en" style="display: none;">Extremely dirty</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-lang="de">Adresse</label>
+                            <label data-lang="en" style="display: none;">Address</label>
+                            <input type="text" id="address" name="address" placeholder="Straße, Hausnummer, PLZ, Stadt" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-lang="de">Wann soll gereinigt werden?</label>
+                            <label data-lang="en" style="display: none;">When should we clean?</label>
+                            <select id="timeline" name="timeline">
+                                <option value="asap" data-lang="de">So schnell wie möglich</option>
+                                <option value="asap" data-lang="en" style="display: none;">As soon as possible</option>
+                                <option value="1_week" selected data-lang="de">Innerhalb 1 Woche</option>
+                                <option value="1_week" selected data-lang="en" style="display: none;">Within 1 week</option>
+                                <option value="2_weeks" data-lang="de">1-2 Wochen</option>
+                                <option value="2_weeks" data-lang="en" style="display: none;">1-2 weeks</option>
+                                <option value="1_month" data-lang="de">2-4 Wochen</option>
+                                <option value="1_month" data-lang="en" style="display: none;">2-4 weeks</option>
+                                <option value="flexible" data-lang="de">Flexibel</option>
+                                <option value="flexible" data-lang="en" style="display: none;">Flexible</option>
+                            </select>
+                        </div>
+                        
+                        <div class="price-estimate" id="priceEstimate" style="display: none;">
+                            <h4 data-lang="de">Geschätztes Angebot</h4>
+                            <h4 data-lang="en" style="display: none;">Estimated Quote</h4>
+                            <div class="estimated-price">
+                                <span class="price-amount" id="estimatedPrice"></span>
+                                <span class="price-note" data-lang="de">geschätzt</span>
+                                <span class="price-note" data-lang="en" style="display: none;">estimated</span>
+                            </div>
+                            <p data-lang="de">* Unverbindliche Schätzung - genaues Angebot nach Besichtigung</p>
+                            <p data-lang="en" style="display: none;">* Non-binding estimate - exact quote after inspection</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button class="btn-secondary prev-step" data-prev="1" data-lang="de">Zurück</button>
+                        <button class="btn-secondary prev-step" data-prev="1" data-lang="en" style="display: none;">Back</button>
+                        <button class="btn-primary next-step" data-next="3" data-lang="de">Weiter</button>
+                        <button class="btn-primary next-step" data-next="3" data-lang="en" style="display: none;">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Contact Information -->
+                <div class="inquiry-step" id="step3">
+                    <h3 data-lang="de">Ihre Kontaktdaten</h3>
+                    <h3 data-lang="en" style="display: none;">Your Contact Information</h3>
+                    
+                    <form class="contact-form" id="inquiryForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-lang="de">Vorname *</label>
+                                <label data-lang="en" style="display: none;">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label data-lang="de">Nachname *</label>
+                                <label data-lang="en" style="display: none;">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-lang="de">E-Mail *</label>
+                                <label data-lang="en" style="display: none;">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label data-lang="de">Telefon *</label>
+                                <label data-lang="en" style="display: none;">Phone *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label data-lang="de">Zusätzliche Informationen (optional)</label>
+                            <label data-lang="en" style="display: none;">Additional Information (optional)</label>
+                            <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Besondere Anforderungen oder Hinweise..."></textarea>
+                        </div>
+                        
+                        <div class="form-summary" id="formSummary">
+                            <h4 data-lang="de">Zusammenfassung Ihrer Anfrage</h4>
+                            <h4 data-lang="en" style="display: none;">Your Inquiry Summary</h4>
+                            <div id="summaryContent"></div>
+                        </div>
+                    </form>
+                    
+                    <div class="step-actions">
+                        <button class="btn-secondary prev-step" data-prev="2" data-lang="de">Zurück</button>
+                        <button class="btn-secondary prev-step" data-prev="2" data-lang="en" style="display: none;">Back</button>
+                        <button type="submit" class="btn-primary" id="submitInquiry" data-lang="de">Kostenlose Anfrage senden</button>
+                        <button type="submit" class="btn-primary" id="submitInquiry" data-lang="en" style="display: none;">Send Free Inquiry</button>
+                    </div>
+                </div>
+
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage" style="display: none;">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 data-lang="de">Vielen Dank für Ihre Anfrage!</h3>
+                    <h3 data-lang="en" style="display: none;">Thank you for your inquiry!</h3>
+                    <p id="successText"></p>
+                    <div class="inquiry-id" id="inquiryId"></div>
+                    <button class="btn-primary close-modal" data-lang="de">Schließen</button>
+                    <button class="btn-primary close-modal" data-lang="en" style="display: none;">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/inquiry.js') }}"></script>
+</body>
+</html>

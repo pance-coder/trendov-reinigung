@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-lang="de">Professionelle Reinigung,<br>perfekte Ergebnisse</h1>
+                <h1 data-lang="en" style="display: none;">Professional cleaning,<br>perfect results</h1>
+                
+                <p data-lang="de">Professionelle Reinigungsdienstleistungen für Haushalt, Büro und Gewerbe. Wir sorgen für makellose Sauberkeit!</p>
+                <p data-lang="en" style="display: none;">Professional cleaning services for households, offices, and businesses. We ensure spotless cleanliness!</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary open-inquiry-modal" data-lang="de">Kostenlose Anfrage</button>
+                    <button class="btn-primary open-inquiry-modal" data-lang="en" style="display: none;">Free Inquiry</button>
+                    
+                    <button class="btn-secondary" onclick="scrollToSection('services')" data-lang="de">Mehr erfahren</button>
+                    <button class="btn-secondary" onclick="scrollToSection('services')" data-lang="en" style="display: none;">Learn More</button>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="trust-indicators">
+                    <div class="trust-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span data-lang="de">Zertifiziert & Versichert</span>
+                        <span data-lang="en" style="display: none;">Certified & Insured</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-leaf"></i>
+                        <span data-lang="de">Ökologische Produkte</span>
+                        <span data-lang="en" style="display: none;">Eco-friendly Products</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-euro-sign"></i>
+                        <span data-lang="de">Transparente Preise</span>
+                        <span data-lang="en" style="display: none;">Transparent Prices</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Inquiry Section -->
+    <section class="quick-inquiry">
+        <div class="container">
+            <div class="quick-inquiry-card">
+                <div class="quick-inquiry-content">
+                    <h2 data-lang="de">Jetzt kostenloses Reinigungsangebot erhalten</h2>
+                    <h2 data-lang="en" style="display: none;">Get Free Cleaning Quote Now</h2>
+                    <p data-lang="de">In 2 Minuten zum unverbindlichen Preis</p>
+                    <p data-lang="en" style="display: none;">Get a non-binding price in 2 minutes</p>
+                    
+                    <div class="inquiry-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span data-lang="de">Kostenlos & unverbindlich</span>
+                            <span data-lang="en" style="display: none;">Free & non-binding</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span data-lang="de">In 2 Minuten erledigt</span>
+                            <span data-lang="en" style="display: none;">Done in 2 minutes</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span data-lang="de">Persönliche Beratung</span>
+                            <span data-lang="en" style="display: none;">Personal consultation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-inquiry-action">
+                    <button class="btn-primary large open-inquiry-modal" data-lang="de">
+                        <i class="fas fa-calculator"></i>
+                        Kostenlose Anfrage starten
+                    </button>
+                    <button class="btn-primary large open-inquiry-modal" data-lang="en" style="display: none;">
+                        <i class="fas fa-calculator"></i>
+                        Start Free Inquiry
+                    </button>
+                    <p class="note" data-lang="de">Keine Kreditkarte erforderlich</p>
+                    <p class="note" data-lang="en" style="display: none;">No credit card required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 data-lang="de">Unsere Reinigungsleistungen</h2>
+            <h2 data-lang="en" style="display: none;">Our Cleaning Services</h2>
+            <p class="section-subtitle" data-lang="de">Professionelle Lösungen für jede Reinigungsaufgabe</p>
+            <p class="section-subtitle" data-lang="en" style="display: none;">Professional solutions for every cleaning task</p>
+            
+            <div class="services-grid">
+                {% for product in products %}
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-{{ 'home' if product.category == 'household' else 'building' if product.category == 'office' else 'broom' if product.category == 'deep' else 'hard-hat' if product.category == 'construction' else 'store' if product.category == 'commercial' else 'trash-alt' }}"></i>
+                    </div>
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="service-features">
+                        {% for feature in product.features %}
+                        <span class="feature-tag">{{ feature }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="price">ab €{{ product.price }}</div>
+                    <button class="btn-outline open-inquiry-modal" data-lang="de">Kostenlose Anfrage</button>
+                    <button class="btn-outline open-inquiry-modal" data-lang="en" style="display: none;">Free Inquiry</button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 data-lang="de">So funktioniert's</h2>
+            <h2 data-lang="en" style="display: none;">How It Works</h2>
+            
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h3 data-lang="de">Anfrage stellen</h3>
+                    <h3 data-lang="en" style="display: none;">Submit Inquiry</h3>
+                    <p data-lang="de">Füllen Sie unser einfaches Formular aus</p>
+                    <p data-lang="en" style="display: none;">Fill out our simple form</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <h3 data-lang="de">Angebot erhalten</h3>
+                    <h3 data-lang="en" style="display: none;">Receive Quote</h3>
+                    <p data-lang="de">Wir erstellen Ihr persönliches Angebot</p>
+                    <p data-lang="en" style="display: none;">We create your personal quote</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 data-lang="de">Reinigungstermin</h3>
+                    <h3 data-lang="en" style="display: none;">Cleaning Appointment</h3>
+                    <p data-lang="de">Wir sorgen für perfekte Sauberkeit</p>
+                    <p data-lang="en" style="display: none;">We ensure perfect cleanliness</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simplified Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="pricing-content">
+                <h2 data-lang="de">Transparente Reinigungspreise</h2>
+                <h2 data-lang="en" style="display: none;">Transparent Cleaning Prices</h2>
+                <p class="section-subtitle" data-lang="de">Keine versteckten Kosten - faire Preise für jeden Bedarf</p>
+                <p class="section-subtitle" data-lang="en" style="display: none;">No hidden costs - fair prices for every need</p>
+                
+                <div class="pricing-features">
+                    <div class="pricing-feature">
+                        <i class="fas fa-home"></i>
+                        <h3 data-lang="de">Ab €89</h3>
+                        <h3 data-lang="en" style="display: none;">From €89</h3>
+                        <p data-lang="de">Haushaltsreinigung</p>
+                        <p data-lang="en" style="display: none;">Household cleaning</p>
+                    </div>
+                    
+                    <div class="pricing-feature">
+                        <i class="fas fa-building"></i>
+                        <h3 data-lang="de">Ab €149</h3>
+                        <h3 data-lang="en" style="display: none;">From €149</h3>
+                        <p data-lang="de">Büroreinigung</p>
+                        <p data-lang="en" style="display: none;">Office cleaning</p>
+                    </div>
+                    
+                    <div class="pricing-feature">
+                        <i class="fas fa-broom"></i>
+                        <h3 data-lang="de">Ab €299</h3>
+                        <h3 data-lang="en" style="display: none;">From €299</h3>
+                        <p data-lang="de">Grundreinigung</p>
+                        <p data-lang="en" style="display: none;">Deep cleaning</p>
+                    </div>
+                </div>
+                
+                <div class="pricing-cta">
+                    <h3 data-lang="de">Individuelles Reinigungsangebot</h3>
+                    <h3 data-lang="en" style="display: none;">Custom Cleaning Quote</h3>
+                    <p data-lang="de">Jede Reinigung ist einzigartig - lassen Sie sich ein maßgeschneidertes Angebot erstellen</p>
+                    <p data-lang="en" style="display: none;">Every cleaning is unique - get a tailored quote for your needs</p>
+                    <button class="btn-primary large open-inquiry-modal" data-lang="de">
+                        <i class="fas fa-calculator"></i>
+                        Kostenlose Preisanalyse
+                    </button>
+                    <button class="btn-primary large open-inquiry-modal" data-lang="en" style="display: none;">
+                        <i class="fas fa-calculator"></i>
+                        Free Price Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">1000+</div>
+                    <div class="stat-label" data-lang="de">Zufriedene Kunden</div>
+                    <div class="stat-label" data-lang="en" style="display: none;">Happy Customers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24h</div>
+                    <div class="stat-label" data-lang="de">Schnelle Antwort</div>
+                    <div class="stat-label" data-lang="en" style="display: none;">Quick Response</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label" data-lang="de">Ökologische Produkte</div>
+                    <div class="stat-label" data-lang="en" style="display: none;">Eco-friendly Products</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">5★</div>
+                    <div class="stat-label" data-lang="de">Bewertung</div>
+                    <div class="stat-label" data-lang="en" style="display: none;">Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 data-lang="de">Was unsere Kunden sagen</h2>
+            <h2 data-lang="en" style="display: none;">What Our Customers Say</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p data-lang="de">"Schneller, professioneller Service zu einem fairen Preis. Sehr empfehlenswert!"</p>
+                    <p data-lang="en" style="display: none;">"Fast, professional service at a fair price. Highly recommended!"</p>
+                    <div class="customer">
+                        <strong>Maria S.</strong>
+                        <span data-lang="de">Haushaltsreinigung</span>
+                        <span data-lang="en" style="display: none;">Household Cleaning</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p data-lang="de">"Haben unser gesamtes Büro gereinigt. Alles makellos und frisch."</p>
+                    <p data-lang="en" style="display: none;">"Cleaned our entire office. Everything spotless and fresh."</p>
+                    <div class="customer">
+                        <strong>Thomas B.</strong>
+                        <span data-lang="de">Büroreinigung</span>
+                        <span data-lang="en" style="display: none;">Office Cleaning</span>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p data-lang="de">"Unkomplizierte Abwicklung und transparente Preise. Gerne wieder!"</p>
+                    <p data-lang="en" style="display: none;">"Straightforward process and transparent prices. Would use again!"</p>
+                    <div class="customer">
+                        <strong>Sabine K.</strong>
+                        <span data-lang="de">Grundreinigung</span>
+                        <span data-lang="en" style="display: none;">Deep Cleaning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-lang="de">Über Trendov Reinigung</h2>
+                    <h2 data-lang="en" style="display: none;">About Trendov Cleaning</h2>
+                    <p data-lang="de">Wir sind Ihr zuverlässiger Partner für professionelle Reinigungsdienstleistungen. Mit Jahren an Erfahrung und einem engagierten Team bieten wir Ihnen maßgeschneiderte Lösungen für Ihre individuellen Bedürfnisse.</p>
+                    <p data-lang="en" style="display: none;">We are your reliable partner for professional cleaning services. With years of experience and a dedicated team, we offer tailored solutions for your individual needs.</p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4 data-lang="de">Zertifiziert</h4>
+                                <h4 data-lang="en" style="display: none;">Certified</h4>
+                                <p data-lang="de">Geprüfte Fachbetriebe</p>
+                                <p data-lang="en" style="display: none;">Certified professionals</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h4 data-lang="de">Ökologisch</h4>
+                                <h4 data-lang="en" style="display: none;">Eco-friendly</h4>
+                                <p data-lang="de">Umweltschonende Reinigung</p>
+                                <p data-lang="en" style="display: none;">Environmentally friendly cleaning</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4 data-lang="de">Versichert</h4>
+                                <h4 data-lang="en" style="display: none;">Insured</h4>
+                                <p data-lang="de">Voll versicherter Service</p>
+                                <p data-lang="en" style="display: none;">Fully insured service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-action">
+                    <h3 data-lang="de">Bereit für ein sauberes Zuhause?</h3>
+                    <h3 data-lang="en" style="display: none;">Ready for a clean home?</h3>
+                    <button class="btn-primary large open-inquiry-modal" data-lang="de">
+                        Jetzt kostenloses Angebot anfordern
+                    </button>
+                    <button class="btn-primary large open-inquiry-modal" data-lang="en" style="display: none;">
+                        Get Free Quote Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 data-lang="de">Starte noch heute deine Reinigung</h2>
+                <h2 data-lang="en" style="display: none;">Start your cleaning today</h2>
+                <p data-lang="de">Kostenlose Besichtigung und unverbindliches Angebot innerhalb von 24 Stunden</p>
+                <p data-lang="en" style="display: none;">Free inspection and non-binding quote within 24 hours</p>
+                
+                <div class="cta-buttons">
+                    <button class="btn-primary large open-inquiry-modal" data-lang="de">
+                        <i class="fas fa-bolt"></i>
+                        Sofort-Anfrage starten
+                    </button>
+                    <button class="btn-primary large open-inquiry-modal" data-lang="en" style="display: none;">
+                        <i class="fas fa-bolt"></i>
+                        Start Instant Inquiry
+                    </button>
+                    
+                    <button class="btn-secondary" onclick="scrollToSection('contact')" data-lang="de">
+                        <i class="fas fa-phone"></i>
+                        Rückruf anfordern
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('contact')" data-lang="en" style="display: none;">
+                        <i class="fas fa-phone"></i>
+                        Request Callback
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 data-lang="de">Kontaktieren Sie uns</h2>
+                <h2 data-lang="en" style="display: none;">Contact Us</h2>
+                
+                <p data-lang="de">Kostenlose Besichtigung und unverbindliches Angebot</p>
+                <p data-lang="en" style="display: none;">Free inspection and non-binding quote</p>
+                
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="E-Mail" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Telefon" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Nachricht" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" data-lang="de">Anfrage senden</button>
+                    <button type="submit" class="btn-primary" data-lang="en" style="display: none;">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

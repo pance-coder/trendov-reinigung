@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Warenkorb - RÜMPELsmart{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 data-lang="de">Ihr Warenkorb</h1>
+    <h1 data-lang="en" style="display: none;">Your Cart</h1>
+    
+    <div class="cart-empty">
+        <i class="fas fa-shopping-cart"></i>
+        <p data-lang="de">Ihr Warenkorb ist leer</p>
+        <p data-lang="en" style="display: none;">Your cart is empty</p>
+        <a href="{{ url_for('products') }}" class="btn-primary" data-lang="de">Leistungen entdecken</a>
+        <a href="{{ url_for('products') }}" class="btn-primary" data-lang="en" style="display: none;">Discover Services</a>
+    </div>
+</div>
+
+<style>
+.cart-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.cart-empty i {
+    font-size: 4rem;
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+
+.cart-empty p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+</style>
+{% endblock %}

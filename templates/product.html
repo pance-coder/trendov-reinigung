@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Leistungen - RÜMPELsmart{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 data-lang="de">Unsere Leistungen</h1>
+    <h1 data-lang="en" style="display: none;">Our Services</h1>
+    
+    <div class="services-grid">
+        {% for product in products %}
+        <div class="service-card">
+            <div class="service-icon">
+                <i class="fas fa-{{ 'trash-alt' if product.category == 'household' else 'box' if product.category == 'decluttering' else 'recycle' if product.category == 'disposal' else 'broom' }}"></i>
+            </div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="price">ab €{{ product.price }}</div>
+            <button class="btn-primary" onclick="scrollToSection('contact')" data-lang="de">Anfragen</button>
+            <button class="btn-primary" onclick="scrollToSection('contact')" data-lang="en" style="display: none;">Inquire</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

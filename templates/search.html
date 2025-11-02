@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Suchergebnisse - RÜMPELsmart{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 data-lang="de">Suchergebnisse für "{{ query }}"</h1>
+    <h1 data-lang="en" style="display: none;">Search results for "{{ query }}"</h1>
+    
+    {% if products %}
+    <div class="services-grid">
+        {% for product in products %}
+        <div class="service-card">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="price">ab €{{ product.price }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p data-lang="de">Keine Ergebnisse gefunden.</p>
+    <p data-lang="en" style="display: none;">No results found.</p>
+    {% endif %}
+</div>
+{% endblock %}
